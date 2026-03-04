@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Rijan Maharjan - Frontend Developer Portfolio (Windows XP Edition)">
+    <title>Windows XP - Rijan Maharjan</title>
+    
+    <!-- External Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- ============================================
+         MAIN DESKTOP CONTAINER
+         Holds the wallpaper, desktop icons, and windows
+         ============================================ -->
+    <main id="desktop" role="main" aria-label="Windows XP Desktop">
+        
+        <!-- Desktop Icon: My Computer -->
+        <article class="desktop-icon" style="top: 20px; left: 20px;" 
+                 onclick="selectIcon(this)" 
+                 ondblclick="openWindow('my-computer')"
+                 aria-label="My Computer">
+            <div class="icon-img" aria-hidden="true">💻</div>
+            <div class="icon-label">My Computer</div>
+        </article>
+
+        <!-- Desktop Icon: My Projects -->
+        <article class="desktop-icon" style="top: 100px; left: 20px;" 
+                 onclick="selectIcon(this)" 
+                 ondblclick="openWindow('my-projects')"
+                 aria-label="My Projects Folder">
+            <div class="icon-img" aria-hidden="true">📁</div>
+            <div class="icon-label">My Projects</div>
+        </article>
+
+        <!-- Desktop Icon: Resume.txt -->
+        <article class="desktop-icon" style="top: 180px; left: 20px;" 
+                 onclick="selectIcon(this)" 
+                 ondblclick="openWindow('resume')"
+                 aria-label="Resume Text File">
+            <div class="icon-img" aria-hidden="true">📝</div>
+            <div class="icon-label">Resume.txt</div>
+        </article>
+
+        <!-- Desktop Icon: Contact.exe -->
+        <article class="desktop-icon" style="top: 260px; left: 20px;" 
+                 onclick="selectIcon(this)" 
+                 ondblclick="openWindow('contact')"
+                 aria-label="Contact Application">
+            <div class="icon-img" aria-hidden="true">⚙️</div>
+            <div class="icon-label">Contact.exe</div>
+        </article>
+
+        <!-- ============================================
+             WINDOW MANAGEMENT CONTAINER
+             All application windows are rendered here
+             ============================================ -->
+        <div id="window-container" aria-live="polite">
+            
+            <!-- Window: My Computer (Explorer View) -->
+            <section class="xp-window" id="win-my-computer" 
+                     data-title="My Computer" 
+                     data-icon="💻"
+                     role="dialog" 
+                     aria-label="My Computer Window">
+                
+                <!-- Window Title Bar -->
+                <header class="title-bar" onmousedown="startDrag(event, 'win-my-computer')">
+                    <div class="title-text">
+                        <span aria-hidden="true">💻</span>
+                        <span>My Computer</span>
+                    </div>
+                    
+                    <!-- Window Control Buttons -->
+                    <nav class="window-controls" aria-label="Window controls">
+                        <button class="win-btn minimize" 
+                                onclick="minimizeWindow('my-computer')" 
+                                aria-label="Minimize window">_</button>
+                        <button class="win-btn maximize" onclick="maximizeWindow('my-computer')" 
+                                aria-label="Maximize window">□</button>
+                        <button class="win-btn close-btn" 
+                                onclick="closeWindow('my-computer')" 
+                                aria-label="Close window">×</button>
+                    </nav>
+                </header>
+
+                <!-- Menu Bar -->
+                <menu class="menu-bar" type="toolbar">
+                    <li class="menu-item" onclick="alert('File menu')">File</li>
+                    <li class="menu-item" onclick="alert('Edit menu')">Edit</li>
+                    <li class="menu-item" onclick="alert('View menu')">View</li>
+                    <li class="menu-item" onclick="alert('Tools menu')">Tools</li>
+                    <li class="menu-item" onclick="alert('Help menu')">Help</li>
+                </menu>
+
+                <!-- Window Content Area -->
+                <div class="window-content">
+                    <!-- Sidebar Navigation -->
+                    <aside class="explorer-sidebar" aria-label="System tasks">
+                        <div class="sidebar-section">
+                            <h3 class="sidebar-heading">System Tasks</h3>
+                            <ul class="sidebar-list">
+                                <li class="sidebar-item" onclick="showSystemInfo()">View system information</li>
+                                <li class="sidebar-item" onclick="alert('Programs feature coming soon')">Add or remove programs</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="sidebar-section">
+                            <h3 class="sidebar-heading">Other Places</h3>
+                            <ul class="sidebar-list">
+                                <li class="sidebar-item" onclick="openWindow('my-projects')">My Documents</li>
+                                <li class="sidebar-item" onclick="alert('Network places unavailable')">My Network Places</li>
+                            </ul>
+                        </div>
+                    </aside>
+
+                    <!-- Main Explorer View -->
+                    <div class="explorer-main" onclick="deselectFiles(event)">
+                        <h2 class="drive-heading">Local Disk (C:)</h2>
+                        
+                        <!-- These items mirror the desktop icons -->
+                        <div class="file-grid" role="list">
+                            <article class="file-item" role="listitem" 
+                                     onclick="selectFile(event, this)" 
+                                     ondblclick="openWindow('my-computer')">
+                                <div class="file-icon" aria-hidden="true">💻</div>
+                                <div class="file-name">My Computer</div>
+                            </article>
+
+                            <article class="file-item" role="listitem" 
+                                     onclick="selectFile(event, this)" 
+                                     ondblclick="openWindow('my-projects')">
+                                <div class="file-icon" aria-hidden="true">📁</div>
+                                <div class="file-name">My Projects</div>
+                            </article>
+
+                            <article class="file-item" role="listitem" 
+                                     onclick="selectFile(event, this)" 
+                                     ondblclick="openWindow('resume')">
+                                <div class="file-icon" aria-hidden="true">📝</div>
+                                <div class="file-name">Resume.txt</div>
+                            </article>
+
+                            <article class="file-item" role="listitem" 
+                                     onclick="selectFile(event, this)" 
+                                     ondblclick="openWindow('contact')">
+                                <div class="file-icon" aria-hidden="true">⚙️</div>
+                                <div class="file-name">Contact.exe</div>
+                            </article>
+                        </div>
+
+                        <!-- System Information Panel -->
+                        <div class="system-info-box" role="complementary" aria-label="System properties">
+                            <h3 class="info-title">System Properties</h3>
+                            <p class="info-text">Fresh Computer Science Graduate</p>
+                            <p class="info-text">Kathmandu, Nepal</p>
+                            <p class="info-text">Status: Available for hire</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Window: My Projects (Folder View) - UPDATED SECTION -->
+            <section class="xp-window" id="win-my-projects" 
+                     data-title="My Projects" 
+                     data-icon="📁"
+                     role="dialog"
+                     aria-label="My Projects Folder">
+                <header class="title-bar" onmousedown="startDrag(event, 'win-my-projects')">
+                    <div class="title-text">
+                        <span aria-hidden="true">📁</span>
+                        <span>My Projects</span>
+                    </div>
+                    <nav class="window-controls">
+                        <button class="win-btn minimize" onclick="minimizeWindow('my-projects')">_</button>
+                       <button class="win-btn maximize" onclick="maximizeWindow('my-projects')">□</button>
+                        <button class="win-btn close-btn" onclick="closeWindow('my-projects')">×</button>
+                    </nav>
+                </header>
+                <menu class="menu-bar">
+                    <li class="menu-item">File</li>
+                    <li class="menu-item">Edit</li>
+                    <li class="menu-item">View</li>
+                    <li class="menu-item">Tools</li>
+                    <li class="menu-item">Help</li>
+                </menu>
+                <div class="window-content folder-view">
+                    <div class="file-grid">
+                        <!-- Escape Game Project -->
+                        <article class="file-item project-item" onclick="selectFile(event, this)" 
+                                 ondblclick="openProject('https://smiley-wangdu.github.io/Escape_Me')">
+                            <div class="file-icon large" aria-hidden="true">🎮</div>
+                            <div class="file-name">Escape Game</div>
+                            <div class="file-meta">Interactive Game</div>
+                        </article>
+
+                        <!-- Constellation Map Project -->
+                        <article class="file-item project-item" onclick="selectFile(event, this)" 
+                                 ondblclick="openProject('https://smiley-wangdu.github.io/Constellation')">
+                            <div class="file-icon large" aria-hidden="true">⭐</div>
+                            <div class="file-name">Constellation Map</div>
+                            <div class="file-meta">Interactive Map</div>
+                        </article>
+
+                        <!-- Weather App (kept from original) -->
+                        <article class="file-item project-item" onclick="selectFile(event, this)" 
+                                 ondblclick="alert('Weather Dashboard:\\n\\nOpenWeatherMap API\\nChart.js integration\\nGeolocation support')">
+                            <div class="file-icon large" aria-hidden="true">🌦️</div>
+                            <div class="file-name">Weather App</div>
+                            <div class="file-meta">API, AJAX</div>
+                        </article>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Window: Resume (Notepad) -->
+            <section class="xp-window notepad-window" id="win-resume" 
+                     data-title="Resume - Notepad" 
+                     data-icon="📝"
+                     role="dialog"
+                     aria-label="Notepad">
+                <header class="title-bar" onmousedown="startDrag(event, 'win-resume')">
+                    <div class="title-text">
+                        <span aria-hidden="true">📝</span>
+                        <span>Resume - Notepad</span>
+                    </div>
+                    <nav class="window-controls">
+                        <button class="win-btn minimize" onclick="minimizeWindow('resume')">_</button>
+                        <button class="win-btn maximize" onclick="maximizeWindow('resume')">□</button>
+                        <button class="win-btn close-btn" onclick="closeWindow('resume')">×</button>
+                    </nav>
+                </header>
+                <menu class="menu-bar">
+                    <li class="menu-item">File</li>
+                    <li class="menu-item">Edit</li>
+                    <li class="menu-item">Format</li>
+                    <li class="menu-item">View</li>
+                    <li class="menu-item">Help</li>
+                </menu>
+                <div class="window-content notepad-content">
+                    <textarea class="notepad-editor" readonly aria-label="Resume content">RIJAN MAHARJAN
+Frontend Developer
+Email: rizjanmaharjan@gmail.com | Location: Kathmandu, Nepal
+
+OBJECTIVE:
+Recent Computer Science graduate seeking entry-level frontend developer position to leverage strong foundation in web technologies and passion for creating user-friendly interfaces.
+
+EDUCATION:
+Bachelor in Computer Science
+Herald College Kathmandu, Naxal, Kathmandu
+Graduated: 2024-Ongoing
+
+TECHNICAL SKILLS:
+• Languages: JavaScript, HTML5, CSS3, Python (Basic)
+• Tools: Git, GitHub, VS Code, npm, Chrome DevTools
+• Databases: MySQL, MongoDB (Basic)
+• Concepts: Responsive Design, DOM Manipulation
+
+PROJECTS:
+1. Escape Game
+   - JavaScript game with HTML5 Canvas
+   - Procedural level generation
+   - Hosted: Smiley-Wangdu.github.io/Escape_Me
+
+2. Constellation Map
+   - Interactive star map using Canvas API
+    - Real-time constellation data from API
+    - Hosted: Smiley-Wangdu.github.io/Constellation
+
+3. Weather Dashboard
+   - OpenWeatherMap API integration
+   - Geolocation API usage
+   - Chart.js for data visualization
+
+CERTIFICATIONS:
+- JavaScript Algorithms (freeCodeCamp)
+- Responsive Web Design (freeCodeCamp)
+- React Basics (Meta/Coursera)
+
+EXTRA-CURRICULAR:
+- Member, Computer Science Student Association
+- Volunteer Web Developer, Local NGO
+- Participant, 48-hour Hackathon (2023)</textarea>
+                </div>
+            </section>
+
+            <!-- Window: Contact Form -->
+            <section class="xp-window contact-window" id="win-contact" 
+                     data-title="Contact" 
+                     data-icon="⚙️"
+                     role="dialog"
+                     aria-label="Contact Form">
+                <header class="title-bar" onmousedown="startDrag(event, 'win-contact')">
+                    <div class="title-text">
+                        <span aria-hidden="true">⚙️</span>
+                        <span>Contact</span>
+                    </div>
+                    <nav class="window-controls">
+                        <button class="win-btn minimize" onclick="minimizeWindow('contact')">_</button>
+                       <button class="win-btn maximize" onclick="maximizeWindow('contact')">□</button>
+                        <button class="win-btn close-btn" onclick="closeWindow('contact')">×</button>
+                    </nav>
+                </header>
+                <div class="window-content contact-content">
+                    <form class="contact-form" onsubmit="return false;" aria-label="Send message form">
+                        <h2 class="form-header">Send Message to Rijan Maharjan</h2>
+                        
+                        <div class="form-group">
+                            <label for="sender-email" class="form-label">From:</label>
+                            <input type="email" id="sender-email" class="form-input" 
+                                   placeholder="your.email@example.com" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="message-subject" class="form-label">Subject:</label>
+                            <input type="text" id="message-subject" class="form-input" 
+                                   placeholder="Job Opportunity / Project Inquiry" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="message-body" class="form-label">Message:</label>
+                            <textarea id="message-body" class="form-input message-area" 
+                                      placeholder="Type your message here..." required></textarea>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="button" class="xp-btn" onclick="closeWindow('contact')">Cancel</button>
+                            <button type="submit" class="xp-btn primary" onclick="sendMessage()">Send</button>
+                        </div>
+
+                        <aside class="contact-details" aria-label="Direct contact information">
+                            <h3 class="details-title">Direct Contact</h3>
+                            <p class="detail-item"><strong>Email:</strong> rizjanmaharjan@gmail.com</p>
+                            <p class="detail-item"><strong>Phone:</strong> +977-9813032109</p>
+                            <p class="detail-item"><strong>Location:</strong> Kathmandu, Nepal</p>
+                        </aside>
+                    </form>
+                </div>
+            </section>
+        </div>
+
+        <!-- ============================================
+             START MENU
+             Accessible via the Start button
+             ============================================ -->
+        <nav id="start-menu" class="start-menu" aria-label="Start Menu" aria-expanded="false">
+            
+            <!-- User Header -->
+            <header class="start-header">
+                <div class="user-avatar" aria-hidden="true">👤</div>
+                <div class="user-name">Rijan Maharjan</div>
+            </header>
+
+            <!-- Menu Content -->
+            <div class="start-body">
+                <!-- Left Column: Desktop Programs -->
+                <div class="start-left">
+                    <ul class="start-programs" role="menu">
+                        <li class="start-item" role="menuitem" onclick="openFromStart('my-computer')">
+                            <span class="start-icon" aria-hidden="true">💻</span>
+                            <div class="start-text">
+                                <div class="program-name">My Computer</div>
+                                <div class="program-desc">System properties and drives</div>
+                            </div>
+                        </li>
+                        
+                        <li class="start-item" role="menuitem" onclick="openFromStart('my-projects')">
+                            <span class="start-icon" aria-hidden="true">📁</span>
+                            <div class="start-text">
+                                <div class="program-name">My Projects</div>
+                                <div class="program-desc">View portfolio projects</div>
+                            </div>
+                        </li>
+                        
+                        <li class="start-item" role="menuitem" onclick="openFromStart('resume')">
+                            <span class="start-icon" aria-hidden="true">📝</span>
+                            <div class="start-text">
+                                <div class="program-name">Resume.txt</div>
+                                <div class="program-desc">View CV in Notepad</div>
+                            </div>
+                        </li>
+                        
+                        <li class="start-item" role="menuitem" onclick="openFromStart('contact')">
+                            <span class="start-icon" aria-hidden="true">⚙️</span>
+                            <div class="start-text">
+                                <div class="program-name">Contact.exe</div>
+                                <div class="program-desc">Send a message</div>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Right Column: System Tools -->
+                <div class="start-right">
+                    <ul class="system-tools" role="menu">
+                        <li class="start-item" role="menuitem" onclick="openHelp()">
+                            <div class="start-text solo">
+                                <div class="program-name">Help and Support</div>
+                            </div>
+                        </li>
+                        
+                        <li class="start-item" role="menuitem" onclick="openSearch()">
+                            <div class="start-text solo">
+                                <div class="program-name">Search</div>
+                            </div>
+                        </li>
+                        
+                        <li class="start-item" role="menuitem" onclick="openRun()">
+                            <div class="start-text solo">
+                                <div class="program-name">Run...</div>
+                            </div>
+                        </li>
+                    </ul>
+                    
+                    <div class="start-divider" role="separator"></div>
+                    
+                    <ul class="system-tools" role="menu">
+                        <li class="start-item" role="menuitem" onclick="alert('Control Panel opening...')">
+                            <div class="start-text solo">
+                                <div class="program-name">Control Panel</div>
+                            </div>
+                        </li>
+                        
+                        <li class="start-item" role="menuitem" onclick="alert('No printers installed')">
+                            <div class="start-text solo">
+                                <div class="program-name">Printers and Faxes</div>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Footer Actions -->
+            <footer class="start-footer">
+                <button type="button" class="logoff-btn" onclick="logOff()">Log Off</button>
+                <button type="button" class="logoff-btn" onclick="turnOff()">Turn Off Computer</button>
+            </footer>
+        </nav>
+
+        <!-- ============================================
+             TASKBAR
+             Contains Start button, active windows, and system tray
+             ============================================ -->
+        <footer id="taskbar" role="contentinfo">
+            
+            <!-- Start Button -->
+            <button id="start-btn" onclick="toggleStartMenu()" aria-label="Start Menu" aria-expanded="false">
+                <div class="windows-logo" aria-hidden="true">
+                    <div class="logo-part"></div>
+                    <div class="logo-part"></div>
+                    <div class="logo-part"></div>
+                    <div class="logo-part"></div>
+                </div>
+                <span class="start-label">start</span>
+            </button>
+
+            <!-- Visual Divider -->
+            <div class="taskbar-divider" aria-hidden="true"></div>
+
+            <!-- Active Window Buttons -->
+            <div id="task-items" class="task-items" role="toolbar" aria-label="Active applications">
+                <!-- Populated dynamically by JavaScript -->
+            </div>
+
+            <!-- System Tray -->
+            <div class="system-tray" aria-label="System tray">
+                <span class="tray-icon" title="Volume">🔊</span>
+                <span class="tray-icon" title="Network">📶</span>
+                <span class="tray-icon" title="Security">🔒</span>
+                <time id="clock" class="clock">12:00 PM</time>
+            </div>
+        </footer>
+
+    </main>
+
+    <!-- JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>

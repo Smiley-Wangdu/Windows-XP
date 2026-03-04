@@ -1,0 +1,884 @@
+/* ============================================
+   WINDOWS XP PORTFOLIO - STYLESHEET
+   Author: Rijan Maharjan
+   Theme: Windows XP Luna (Blue)
+   ============================================ */
+
+/* -----------------------------------------
+   CSS VARIABLES & RESET
+   ----------------------------------------- */
+:root {
+    /* XP Color Palette */
+    --xp-blue-start: #0058e6;
+    --xp-blue-mid: #0054e3;
+    --xp-blue-end: #003cb5;
+    --xp-green-start: #3da35b;
+    --xp-green-mid: #2e8b47;
+    --xp-green-end: #1f7a38;
+    --xp-bg: #ece9d8;
+    --xp-border: #7f9db9;
+    --xp-highlight: #316ac5;
+    --text-light: #ffffff;
+    --text-dark: #000000;
+    --text-muted: #666666;
+    
+    /* Sizing */
+    --taskbar-height: 30px;
+    --window-border-radius: 6px;
+    --title-bar-height: 30px;
+}
+
+/* Universal Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Tahoma", "Segoe UI", sans-serif;
+    user-select: none;
+}
+
+/* -----------------------------------------
+   DESKTOP ENVIRONMENT
+   ----------------------------------------- */
+body {
+    overflow: hidden;
+    background: #000;
+    height: 100vh;
+    width: 100vw;
+}
+
+#desktop {
+    width: 100%;
+    height: calc(100% - var(--taskbar-height));
+    background-image: url('https://imgs.search.brave.com/dEq1BNsj3-LgUp1CN8aSy4_-PVg9wv2K6hmDkM7upJU/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly90amtl/bGx5LmNvbS93cC1j/b250ZW50L3VwbG9h/ZHMvd2luZG93cy14/cC1kZXNrdG9wLWJh/Y2tncm91bmQtd2Fs/bHBhcGVyLWJsaXNz/LTgwMHg2MDAuanBn');
+    background-size: cover;
+    background-position: center;
+    position: relative;
+}
+
+/* -----------------------------------------
+   DESKTOP ICONS
+   ----------------------------------------- */
+.desktop-icon {
+    position: absolute;
+    width: 75px;
+    text-align: center;
+    color: var(--text-light);
+    font-size: 11px;
+    cursor: pointer;
+    padding: 4px;
+    border: 1px solid transparent;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.8);
+    transition: all 0.1s;
+}
+
+.desktop-icon:hover {
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    background: rgba(0, 0, 128, 0.2);
+}
+
+.desktop-icon.selected {
+    border: 1px dotted var(--text-light);
+    background: rgba(0, 0, 128, 0.4);
+}
+
+.icon-img {
+    width: 48px;
+    height: 48px;
+    margin: 0 auto 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 32px;
+    filter: drop-shadow(2px 2px 2px rgba(0, 0, 0, 0.5));
+}
+
+.icon-label {
+    word-wrap: break-word;
+    line-height: 1.2;
+}
+
+/* -----------------------------------------
+   WINDOW COMPONENTS (Base Styles)
+   ----------------------------------------- */
+.xp-window {
+    position: absolute;
+    background: var(--xp-bg);
+    border: 1px solid var(--xp-blue-mid);
+    border-radius: var(--window-border-radius) var(--window-border-radius) 0 0;
+    box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.4);
+    min-width: 300px;
+    min-height: 200px;
+    display: none; /* Hidden by default */
+    flex-direction: column;
+}
+
+.xp-window.active-focus {
+    display: flex;
+    border-color: var(--xp-blue-start);
+}
+
+/* Title Bar */
+.title-bar {
+    background: linear-gradient(
+        to bottom,
+        var(--xp-blue-start) 0%,
+        #3c93ff 4%,
+        var(--xp-blue-mid) 8%,
+        var(--xp-blue-mid) 92%,
+        var(--xp-blue-end) 100%
+    );
+    height: var(--title-bar-height);
+    padding: 3px 5px 3px 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-radius: 5px 5px 0 0;
+    cursor: move;
+}
+
+.title-text {
+    color: var(--text-light);
+    font-size: 13px;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    text-shadow: 1px 1px 1px rgba(0, 0, 0, 0.5);
+}
+
+/* Window Control Buttons */
+.window-controls {
+    display: flex;
+    gap: 2px;
+}
+
+.win-btn {
+    width: 21px;
+    height: 21px;
+    border: 1px solid #ffffff;
+    background: linear-gradient(to bottom, #f8fafd 0%, #dce6f5 50%, #b8cce9 51%, #dce6f5 100%);
+    border-radius: 3px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: bold;
+    color: var(--text-dark);
+    transition: all 0.1s;
+}
+
+.win-btn:hover {
+    background: linear-gradient(to bottom, #ffffff 0%, #e5f0fe 50%, #c5d9f7 51%, #e5f0fe 100%);
+}
+
+.win-btn.close-btn {
+    background: linear-gradient(to bottom, #f6b3a0 0%, #e86d4c 50%, #d4532f 51%, #e86d4c 100%);
+    color: var(--text-light);
+    font-weight: bold;
+    text-shadow: 0 0 1px rgba(0, 0, 0, 0.5);
+}
+
+.win-btn.close-btn:hover {
+    background: linear-gradient(to bottom, #f9c2b3 0%, #ed7d60 50%, #de653f 51%, #ed7d60 100%);
+}
+
+/* Menu Bar */
+.menu-bar {
+    background: var(--xp-bg);
+    border-bottom: 1px solid #aca899;
+    padding: 2px 8px;
+    display: flex;
+    gap: 16px;
+    font-size: 12px;
+    list-style: none;
+}
+
+.menu-item {
+    cursor: pointer;
+    padding: 2px 6px;
+    border-radius: 3px;
+}
+
+.menu-item:hover {
+    background: var(--xp-highlight);
+    color: var(--text-light);
+}
+
+/* Window Content Area */
+.window-content {
+    flex: 1;
+    background: #ffffff;
+    margin: 2px;
+    border: 1px solid var(--xp-border);
+    overflow: auto;
+    position: relative;
+}
+
+/* -----------------------------------------
+   EXPLORER SPECIFIC STYLES (My Computer)
+   ----------------------------------------- */
+.explorer-sidebar {
+    width: 200px;
+    background: #74b463;
+    color: var(--text-light);
+    padding: 10px;
+    font-size: 11px;
+    float: left;
+    height: 100%;
+    border-right: 1px solid #aca899;
+    overflow-y: auto;
+}
+
+.sidebar-section {
+    margin-bottom: 20px;
+}
+
+.sidebar-heading {
+    font-weight: bold;
+    margin-bottom: 8px;
+    color: var(--text-light);
+}
+
+.sidebar-list {
+    list-style: none;
+}
+
+.sidebar-item {
+    margin-bottom: 5px;
+    cursor: pointer;
+    padding: 2px;
+}
+
+.sidebar-item:hover {
+    text-decoration: underline;
+}
+
+.explorer-main {
+    padding: 15px;
+    overflow: auto;
+    height: 100%;
+}
+
+.drive-heading {
+    font-size: 14px;
+    font-weight: bold;
+    color: #333;
+    margin-bottom: 15px;
+    border-bottom: 1px solid #ccc;
+    padding-bottom: 5px;
+}
+
+/* File Items within Explorer */
+.file-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.file-item {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    width: 75px;
+    padding: 5px;
+    margin: 5px;
+    cursor: pointer;
+    border: 1px solid transparent;
+    text-align: center;
+    font-size: 11px;
+    border-radius: 3px;
+}
+
+.file-item:hover {
+    border: 1px solid #ccc;
+    background: #e5f3ff;
+}
+
+.file-item.selected {
+    border: 1px solid var(--xp-highlight);
+    background: var(--xp-highlight);
+    color: var(--text-light);
+}
+
+.file-icon {
+    font-size: 32px;
+    margin-bottom: 5px;
+}
+
+.file-icon.large {
+    font-size: 40px;
+}
+
+.file-name {
+    word-wrap: break-word;
+    max-width: 100%;
+    line-height: 1.3;
+}
+
+.file-meta {
+    font-size: 9px;
+    color: var(--text-muted);
+    margin-top: 2px;
+}
+
+.file-item.selected .file-meta {
+    color: #e0e0e0;
+}
+
+/* System Info Box */
+.system-info-box {
+    margin-top: 30px;
+    padding: 12px;
+    background: #f0f0ea;
+    border: 1px solid #aca899;
+    font-size: 11px;
+    color: #333;
+    clear: both;
+    width: fit-content;
+    min-width: 200px;
+}
+
+.info-title {
+    font-weight: bold;
+    margin-bottom: 8px;
+    color: var(--text-dark);
+}
+
+.info-text {
+    margin: 3px 0;
+    line-height: 1.4;
+}
+
+/* -----------------------------------------
+   NOTEPAD SPECIFIC STYLES
+   ----------------------------------------- */
+.notepad-window {
+    width: 600px;
+    height: 500px;
+}
+
+.notepad-content {
+    margin: 0;
+    border: none;
+    background: #ffffff;
+}
+
+.notepad-editor {
+    width: 100%;
+    height: 100%;
+    border: none;
+    outline: none;
+    font-family: "Lucida Console", "Consolas", monospace;
+    font-size: 13px;
+    padding: 8px;
+    resize: none;
+    line-height: 1.4;
+    white-space: pre-wrap;
+    overflow: auto;
+}
+
+/* -----------------------------------------
+   CONTACT FORM SPECIFIC STYLES
+   ----------------------------------------- */
+.contact-window {
+    width: 420px;
+    height: 450px;
+}
+
+.contact-content {
+    background: var(--xp-bg);
+    padding: 20px;
+}
+
+.contact-form {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.form-header {
+    font-size: 13px;
+    font-weight: bold;
+    color: #003399;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #aca899;
+}
+
+.form-group {
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.form-label {
+    width: 60px;
+    font-size: 11px;
+    font-weight: bold;
+    color: var(--text-dark);
+}
+
+.form-input {
+    flex: 1;
+    border: 1px solid var(--xp-border);
+    padding: 4px;
+    font-size: 11px;
+    font-family: Tahoma, sans-serif;
+}
+
+.form-input:focus {
+    outline: 1px solid var(--xp-highlight);
+    border-color: var(--xp-highlight);
+}
+
+textarea.form-input {
+    height: 120px;
+    font-family: Tahoma, sans-serif;
+    resize: none;
+}
+
+.form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-top: auto;
+    margin-bottom: 20px;
+}
+
+.xp-btn {
+    padding: 4px 15px;
+    background: linear-gradient(to bottom, #fff 0%, #f0f0ea 50%, #e5e5d8 51%, #f0f0ea 100%);
+    border: 1px solid #003c74;
+    border-radius: 3px;
+    font-size: 11px;
+    cursor: pointer;
+    min-width: 70px;
+}
+
+.xp-btn:hover {
+    background: linear-gradient(to bottom, #fff 0%, #f5f5f0 50%, #ebebe0 51%, #f5f5f0 100%);
+}
+
+.xp-btn.primary {
+    background: linear-gradient(to bottom, #f8fafd 0%, #dce6f5 50%, #b8cce9 51%, #dce6f5 100%);
+    font-weight: bold;
+    border-color: var(--xp-blue-mid);
+}
+
+.contact-details {
+    margin-top: 15px;
+    padding-top: 15px;
+    border-top: 1px solid #aca899;
+    font-size: 11px;
+    color: var(--text-muted);
+}
+
+.details-title {
+    font-weight: bold;
+    margin-bottom: 8px;
+    color: var(--text-dark);
+}
+
+.detail-item {
+    margin: 4px 0;
+}
+
+/* -----------------------------------------
+   TASKBAR STYLES
+   ----------------------------------------- */
+#taskbar {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: var(--taskbar-height);
+    background: linear-gradient(
+        to bottom,
+        #1f91f2 0%,
+        #1a6ecf 4%,
+        #1756bc 8%,
+        #1756bc 92%,
+        #154ea8 100%
+    );
+    border-top: 1px solid #2c86d9;
+    display: flex;
+    align-items: center;
+    padding: 2px;
+    z-index: 9999;
+}
+
+/* Start Button */
+#start-btn {
+    height: 26px;
+    padding: 2px 8px 2px 4px;
+    background: linear-gradient(
+        to bottom,
+        var(--xp-green-start) 0%,
+        var(--xp-green-mid) 50%,
+        var(--xp-green-end) 51%,
+        var(--xp-green-mid) 100%
+    );
+    border: 1px solid #1f5c2e;
+    border-radius: 3px;
+    color: var(--text-light);
+    font-weight: bold;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    cursor: pointer;
+    transition: all 0.1s;
+}
+
+#start-btn:hover {
+    background: linear-gradient(
+        to bottom,
+        #42b060 0%,
+        #329b4d 50%,
+        #238640 51%,
+        #329b4d 100%
+    );
+}
+
+#start-btn:active {
+    background: linear-gradient(
+        to bottom,
+        var(--xp-green-mid) 0%,
+        var(--xp-green-end) 50%,
+        #16632d 51%,
+        var(--xp-green-end) 100%
+    );
+}
+
+.windows-logo {
+    width: 18px;
+    height: 18px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr 1fr;
+    gap: 1px;
+    transform: skewY(-8deg);
+}
+
+.logo-part {
+    background: white;
+    box-shadow: inset 0 0 1px rgba(0, 0, 0, 0.3);
+}
+
+.start-label {
+    font-style: italic;
+    text-shadow: 1px 1px 1px rgba(0, 0, 0, 0.5);
+}
+
+/* Taskbar Divider */
+.taskbar-divider {
+    width: 1px;
+    height: 24px;
+    background: #1a5fb4;
+    border-right: 1px solid #3a8edf;
+    margin: 0 6px;
+}
+
+/* Active Window Items */
+.task-items {
+    flex: 1;
+    display: flex;
+    gap: 2px;
+    overflow: hidden;
+    padding: 0 4px;
+}
+
+.task-item {
+    min-width: 150px;
+    max-width: 200px;
+    height: 24px;
+    background: linear-gradient(to bottom, #5a9cf5 0%, #3a7ad4 50%, #2a6ac4 51%, #3a7ad4 100%);
+    border: 1px solid #1a4a8a;
+    border-radius: 3px;
+    color: var(--text-light);
+    font-size: 11px;
+    padding: 2px 8px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    overflow: hidden;
+    white-space: nowrap;
+    transition: all 0.2s;
+}
+
+.task-item:hover {
+    background: linear-gradient(to bottom, #6aacff 0%, #4a8ae4 50%, #3a7ad4 51%, #4a8ae4 100%);
+}
+
+.task-item.active {
+    background: linear-gradient(to bottom, #1f5fb4 0%, #154ea8 50%, #0d3d8c 51%, #154ea8 100%);
+    border-color: #082e6e;
+    box-shadow: inset 1px 1px 3px rgba(0, 0, 0, 0.4);
+    font-weight: bold;
+}
+
+/* System Tray */
+.system-tray {
+    background: #1098e6;
+    border-left: 1px solid #0e6db9;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    padding: 0 10px;
+    gap: 8px;
+    border-radius: 2px;
+    margin-left: 4px;
+}
+
+.tray-icon {
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.clock {
+    font-variant-numeric: tabular-nums;
+    min-width: 65px;
+    text-align: center;
+    font-size: 11px;
+    color: var(--text-light);
+    text-shadow: 1px 1px 1px rgba(0, 0, 0, 0.3);
+}
+
+/* -----------------------------------------
+   START MENU STYLES
+   ----------------------------------------- */
+.start-menu {
+    position: absolute;
+    bottom: var(--taskbar-height);
+    left: 0;
+    width: 380px;
+    background: #ffffff;
+    border: 1px solid #2c86d9;
+    border-radius: 6px 6px 0 0;
+    box-shadow: 4px -4px 15px rgba(0, 0, 0, 0.3);
+    display: none;
+    z-index: 10000;
+    overflow: hidden;
+}
+
+.start-menu.open {
+    display: block;
+    animation: slideUp 0.2s ease-out;
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.start-header {
+    background: linear-gradient(to bottom, #1f91f2 0%, #1865ce 100%);
+    padding: 8px 12px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--text-light);
+}
+
+.user-avatar {
+    width: 48px;
+    height: 48px;
+    background: #ffffff;
+    border: 2px solid #ffdb9a;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    box-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.user-name {
+    font-size: 18px;
+    font-weight: bold;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+.start-body {
+    display: flex;
+    background: #ffffff;
+    padding: 6px;
+    gap: 2px;
+}
+
+.start-left {
+    flex: 1;
+}
+
+.start-right {
+    width: 190px;
+    background: #d3e5fa;
+    border-left: 1px solid #b0cdee;
+    padding: 4px;
+}
+
+.start-programs,
+.system-tools {
+    list-style: none;
+}
+
+.start-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 8px;
+    cursor: pointer;
+    border: 1px solid transparent;
+    margin-bottom: 2px;
+    border-radius: 3px;
+    transition: all 0.15s;
+}
+
+.start-item:hover {
+    background: var(--xp-highlight);
+    color: var(--text-light);
+    border-color: #2a5db0;
+}
+
+.start-icon {
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+}
+
+.start-text {
+    font-size: 11px;
+}
+
+.program-name {
+    font-weight: bold;
+    font-size: 12px;
+}
+
+.program-desc {
+    color: #666666;
+    font-size: 10px;
+    margin-top: 1px;
+}
+
+.start-item:hover .program-desc {
+    color: #e0e0e0;
+}
+
+.start-text.solo {
+    margin-left: 0;
+}
+
+.start-divider {
+    height: 1px;
+    background: #b0cdee;
+    margin: 6px 4px;
+}
+
+/* Start Menu Footer */
+.start-footer {
+    background: var(--xp-bg);
+    padding: 6px;
+    display: flex;
+    justify-content: flex-end;
+    gap: 6px;
+    border-top: 1px solid #aca899;
+}
+
+.logoff-btn {
+    background: linear-gradient(to bottom, #f8fafd 0%, #dce6f5 50%, #b8cce9 51%, #dce6f5 100%);
+    border: 1px solid #7f9db9;
+    padding: 4px 12px;
+    font-size: 11px;
+    cursor: pointer;
+    border-radius: 3px;
+    transition: all 0.1s;
+}
+
+.logoff-btn:hover {
+    background: linear-gradient(to bottom, #ffffff 0%, #e5f0fe 50%, #c5d9f7 51%, #e5f0fe 100%);
+}
+
+.logoff-btn:active {
+    background: linear-gradient(to bottom, #b8cce9 0%, #8faedc 50%, #7da0d4 51%, #8faedc 100%);
+}
+
+/* -----------------------------------------
+   SCROLLBAR STYLING (XP Style)
+   ----------------------------------------- */
+::-webkit-scrollbar {
+    width: 16px;
+    height: 16px;
+    background: #f0f0ea;
+}
+
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(to right, #f0f0ea 0%, #e5e5d8 50%, #d0d0c8 100%);
+    border: 1px solid #aca899;
+    border-radius: 2px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(to right, #f5f5f0 0%, #eaeae0 50%, #d5d5c8 100%);
+}
+
+::-webkit-scrollbar-button {
+    display: block;
+    height: 16px;
+    background: #f0f0ea;
+    border: 1px solid #aca899;
+}
+
+/* ==========================================
+   MAXIMIZED WINDOW STYLES
+   ========================================== */
+.xp-window.maximized {
+    border-radius: 0;
+    position: fixed !important;
+    width: 100% !important;
+    height: calc(100% - 30px) !important;
+    top: 0 !important;
+    left: 0 !important;
+    z-index: 9998 !important;
+}
+
+.xp-window.maximized .title-bar {
+    border-radius: 0;
+}
+
+/* -----------------------------------------
+   UTILITIES & RESPONSIVE
+   ----------------------------------------- */
+.hidden {
+    display: none !important;
+}
+
+.invisible {
+    visibility: hidden;
+}
+
+/* Ensure windows don't get too small on mobile */
+@media (max-width: 768px) {
+    .xp-window {
+        max-width: 95vw;
+        max-height: 80vh;
+    }
+    
+    .start-menu {
+        width: 95vw;
+        max-width: 380px;
+    }
+}
